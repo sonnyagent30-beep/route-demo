@@ -24,6 +24,7 @@ export function PrototypeStrip() {
       <p className="proto-strip__inner">
         <strong className="proto-strip__tag">PROTOTYPE —</strong>
         <span className="proto-strip__text">
+          {" "}
           a front-end concept of the dispatch tool. No vehicles, no drivers, no database. Every route, stop
           and delivery is invented.
         </span>
