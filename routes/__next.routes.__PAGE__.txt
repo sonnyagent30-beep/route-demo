@@ -1,0 +1,6 @@
+1:"$Sreact.fragment"
+2:I[54074,["/route-demo/_next/static/chunks/0ycvvzh62zggn.js","/route-demo/_next/static/chunks/14mrh2-p_w84d.js","/route-demo/_next/static/chunks/06615m6dv7zek.js"],"RouteList"]
+3:I[97367,["/route-demo/_next/static/chunks/0ycvvzh62zggn.js","/route-demo/_next/static/chunks/14mrh2-p_w84d.js"],"OutletBoundary"]
+4:"$Sreact.suspense"
+0:{"rsc":["$","$1","c",{"children":[[["$","div",null,{"className":"page-head","children":[["$","span",null,{"className":"eyebrow","children":["Today · ",6," routes"]}],["$","h1",null,{"children":"Route sheets"}],["$","p",null,{"children":[4," running, ",1," on exception, ",1," complete. ",32," of"," ",43," stops delivered so far (",74,"%). Every card opens the stop list, proof-of-delivery state and the schematic map."]}]]}],["$","div",null,{"className":"section","children":["$","$L2",null,{}]}]],[["$","script","script-0",{"src":"/route-demo/_next/static/chunks/06615m6dv7zek.js","async":true}]],["$","$L3",null,{"children":["$","$4",null,{"name":"Next.MetadataOutlet","children":"$@5"}]}]]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"Day292T5kPmwAp9aoqTJZ"}
+5:null
