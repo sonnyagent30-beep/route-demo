@@ -1,6 +1,6 @@
 1:"$Sreact.fragment"
-2:I[22016,["/route-demo/_next/static/chunks/0ycvvzh62zggn.js","/route-demo/_next/static/chunks/14mrh2-p_w84d.js"],""]
-3:I[97367,["/route-demo/_next/static/chunks/0ycvvzh62zggn.js","/route-demo/_next/static/chunks/14mrh2-p_w84d.js"],"OutletBoundary"]
+2:I[22016,["/route-demo/_next/static/chunks/38nioucg3yxn8.js","/route-demo/_next/static/chunks/14mrh2-p_w84d.js"],""]
+3:I[97367,["/route-demo/_next/static/chunks/38nioucg3yxn8.js","/route-demo/_next/static/chunks/14mrh2-p_w84d.js"],"OutletBoundary"]
 4:"$Sreact.suspense"
-0:{"rsc":["$","$1","c",{"children":[["$","div",null,{"className":"page-head","children":[["$","span",null,{"className":"eyebrow","children":"404 · Static export"}],["$","h1",null,{"children":"This route is not on the run sheet."}],["$","p",null,{"children":"The demo only contains the five screens listed on the about page. Use the tabs below, or go back to the board."}],["$","p",null,{"style":{"marginTop":16},"children":["$","$L2",null,{"className":"chip is-active","href":"/","children":"Back to the board"}]}]]}],null,["$","$L3",null,{"children":["$","$4",null,{"name":"Next.MetadataOutlet","children":"$@5"}]}]]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"l_4pRNLBdSCoyEMaXvlv8"}
+0:{"rsc":["$","$1","c",{"children":[["$","div",null,{"className":"page-head","children":[["$","span",null,{"className":"eyebrow","children":"404 · Static export"}],["$","h1",null,{"children":"This route is not on the run sheet."}],["$","p",null,{"children":"The demo only contains the five screens listed on the about page. Use the tabs below, or go back to the board."}],["$","p",null,{"style":{"marginTop":16},"children":["$","$L2",null,{"className":"chip is-active","href":"/","children":"Back to the board"}]}]]}],null,["$","$L3",null,{"children":["$","$4",null,{"name":"Next.MetadataOutlet","children":"$@5"}]}]]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"SUTM0Qn7x-4gNmgrDcaFS"}
 5:null
