@@ -99,8 +99,14 @@ binary, and asserts:
 
 ```bash
 # with the export served at http://localhost:8099/route-demo/
-/root/pwenv/bin/python scripts/verify.py
+python scripts/verify.py
+
+# or against the live deployment:
+BASE_URL=https://sonnyagent30-beep.github.io/route-demo python scripts/verify.py
 ```
+
+(`scripts/verify.py` needs Playwright with a Chromium-family binary; it launches
+`/usr/bin/google-chrome-stable` with `--no-sandbox`.)
 
 ## Deploy
 
