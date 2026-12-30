@@ -1,11 +1,16 @@
-"""Playwright verification for the Route demo at both mobile and desktop widths."""
+"""Playwright verification for the Route demo at both mobile and desktop widths.
+
+BASE_URL defaults to a local export served under /route-demo; point it at the live
+GitHub Pages URL to verify the deployment itself.
+"""
+import os
 import urllib.request
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
-BASE = "http://localhost:8099/route-demo"
-SHOTS = Path("/root/route-demo/shots")
+BASE = os.environ.get("BASE_URL", "http://localhost:8099/route-demo").rstrip("/")
+SHOTS = Path(os.environ.get("SHOT_DIR", "/root/route-demo/shots"))
 SHOTS.mkdir(exist_ok=True)
 
 PAGES = [
@@ -88,6 +93,18 @@ def check(name, path, width, height):
             if href and href.startswith("/route-demo"):
                 link_targets.add(href.split("#")[0])
 
+        foot_gap = None
+        if width < 900 and page.query_selector(".tabbar"):
+            page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
+            page.wait_for_timeout(250)
+            foot_gap = page.evaluate(
+                """() => {
+                    const last = document.querySelector('.foot__meta');
+                    const bar = document.querySelector('.tabbar');
+                    return Math.round(bar.getBoundingClientRect().top - last.getBoundingClientRect().bottom);
+                }"""
+            )
+
         shot = SHOTS / f"{name}-{width}.png"
         if name in SCREENSHOT_PAGES:
             page.screenshot(path=str(shot), full_page=False)
@@ -108,6 +125,7 @@ def check(name, path, width, height):
                 "icon": info["icon"],
                 "errors": errors,
                 "bad": bad,
+                "footGap": foot_gap,
                 "shot": str(shot) if shot.exists() else None,
             }
         )
@@ -125,7 +143,7 @@ for r in results:
     print(
         f"{r['path']:20} {r['width']:>5} {r['status']:>4} {r['overflow']:>8} {r['stylesheets']:>3} "
         f"{str(r['banner']):>6} {r['bodyBg']:>18} {str('Archivo' in r['fontFamily']):>5} "
-        f"{len(r['bad']):>3} {len(r['errors']):>3}"
+        f"{len(r['bad']):>3} {len(r['errors']):>3} gap={r['footGap']}"
     )
     for e in r["errors"]:
         print("      ! console/page:", e)
@@ -146,6 +164,7 @@ fails = [
     or "Archivo" not in r["fontFamily"]
     or "noindex" not in (r["robots"] or "")
     or r["icon"] != "/route-demo/favicon.svg"
+    or (r["footGap"] is not None and r["footGap"] < 0)
 ]
 print(f"checks run: {len(results)} | failures: {len(fails)}")
 
@@ -153,8 +172,9 @@ print("-" * 120)
 print("internal links found:", len(link_targets))
 link_failures = []
 for href in sorted(link_targets):
+    href_base = BASE.rsplit("/route-demo", 1)[0]
     try:
-        with urllib.request.urlopen(f"http://localhost:8099{href}", timeout=10) as resp:
+        with urllib.request.urlopen(f"{href_base}{href}", timeout=10) as resp:
             code = resp.status
     except Exception as exc:  # noqa: BLE001
         code = str(exc)

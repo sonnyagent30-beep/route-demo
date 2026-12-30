@@ -302,14 +302,6 @@ button {
   box-shadow: var(--shadow);
 }
 
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 4px;
-  background: var(--cobalt);
-}
-
 .hero h1 {
   margin: 7px 0 0;
   font-size: 26px;
@@ -1646,7 +1638,7 @@ button {
 .foot {
   max-width: 1120px;
   margin: 0 auto;
-  padding: 14px 14px 20px;
+  padding: 14px 14px calc(84px + env(safe-area-inset-bottom));
   border-top: 1px solid var(--line);
   color: var(--ink-2);
 }
@@ -1777,6 +1769,10 @@ button {
 
   .page {
     padding-bottom: 40px;
+  }
+
+  .foot {
+    padding-bottom: 28px;
   }
 
   .tabbar__item.is-active::before {
